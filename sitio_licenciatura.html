@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfiles de Investigadores – FZyE UACH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #1B4332;
+      --green-mid: #2D6A4F;
+      --green-light: #52B788;
+      --gold: #C9A227;
+      --gold-light: #E9C46A;
+      --bg: #F5F2EC;
+      --bg-card: #FFFFFF;
+      --text-main: #1A1A1A;
+      --text-muted: #5C5C5C;
+      --text-light: #8A8A8A;
+      --border: #DDD8CE;
+      --shadow: 0 2px 16px rgba(27,67,50,0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--green-dark);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 64px;
+    }
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--green-dark);
+      letter-spacing: -0.5px;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
+    .logo-text span { font-size: 11px; opacity: 0.75; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      margin-left: auto;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+
+    nav { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a.active { background: rgba(255,255,255,0.15); color: white; }
+    nav a.active { color: var(--gold-light); }
+
+    /* ===== PAGE SECTIONS ===== */
+    .page { display: none; animation: fadeIn .4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== HERO (inicio) ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #3B7A57 100%);
+      color: white;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,162,39,0.25);
+      border: 1px solid rgba(201,162,39,0.5);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero p {
+      font-size: 16px;
+      line-height: 1.75;
+      opacity: 0.88;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: 'Crimson Pro', serif;
+      font-size: 42px; font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat .lbl { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+
+    /* ===== AREAS GRID (inicio) ===== */
+    .areas-section { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 36px; font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 15px; max-width: 520px; margin: 0 auto; }
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--gold);
+      margin: 16px auto;
+      border-radius: 2px;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .area-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: all .25s;
+      display: flex; flex-direction: column; gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .area-card:hover {
+      border-color: var(--green-mid);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .area-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .area-card h3 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--green-dark);
+      line-height: 1.3;
+    }
+    .area-card .count {
+      font-size: 12px; color: var(--text-light);
+      display: flex; align-items: center; gap: 5px; margin-top: auto;
+    }
+    .area-card .count::before {
+      content: ''; display: block;
+      width: 18px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===== AREA PAGE ===== */
+    .area-hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      padding: 48px 24px 36px;
+    }
+    .area-hero-inner { max-width: 1200px; margin: 0 auto; }
+    .breadcrumb {
+      font-size: 12px; opacity: 0.7; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .breadcrumb a { color: white; text-decoration: none; cursor: pointer; }
+    .breadcrumb a:hover { opacity: 1; text-decoration: underline; }
+    .breadcrumb .sep { opacity: 0.5; }
+    .area-hero h1 {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+    }
+    .area-hero .area-desc {
+      font-size: 14px; opacity: 0.8; margin-top: 8px;
+    }
+
+    .researchers-container { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+    .researchers-grid { display: flex; flex-direction: column; gap: 32px; }
+
+    /* ===== RESEARCHER CARD ===== */
+    .researcher-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .researcher-header {
+      display: flex; align-items: flex-start; gap: 24px;
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .researcher-avatar {
+      width: 76px; height: 76px; flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-size: 26px; font-weight: 700;
+      color: white;
+      letter-spacing: -1px;
+    }
+    .researcher-info { flex: 1; min-width: 0; }
+    .researcher-info h2 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .snii-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #EEF7F2;
+      border: 1px solid #B7DFCA;
+      color: var(--green-dark);
+      font-size: 12px; font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .snii-badge.nivel-iii { background: #FFF8E1; border-color: #F0C040; color: #7A5200; }
+    .snii-badge.nivel-ii { background: #E8F4FB; border-color: #90C8E8; color: #1A4F7A; }
+    .snii-badge.nivel-i { background: #EEF7F2; border-color: #B7DFCA; color: #1B4332; }
+    .snii-badge.candidato { background: #F5F0FF; border-color: #C4B0E8; color: #4A2E8A; }
+
+    .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+      font-size: 12px; font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid;
+      transition: all .2s;
+    }
+    .social-link.orcid { color: #A6CE39; border-color: #A6CE39; }
+    .social-link.orcid:hover { background: #A6CE39; color: white; }
+    .social-link.rg { color: #40BAB4; border-color: #40BAB4; }
+    .social-link.rg:hover { background: #40BAB4; color: white; }
+    .social-link.scholar { color: #4285F4; border-color: #4285F4; }
+    .social-link.scholar:hover { background: #4285F4; color: white; }
+    .social-link.linkedin { color: #0A66C2; border-color: #0A66C2; }
+    .social-link.linkedin:hover { background: #0A66C2; color: white; }
+
+    .researcher-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    @media (max-width: 640px) { .researcher-body { grid-template-columns: 1fr; } }
+
+    .researcher-section {
+      padding: 22px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .researcher-section:last-child { border-right: none; }
+    .researcher-section h3 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .researcher-section h3::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: var(--border);
+    }
+    .researcher-section ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .researcher-section ul li {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+    }
+    .researcher-section ul li::before {
+      content: '';
+      position: absolute; left: 0; top: 8px;
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .empty-note {
+      font-size: 13px; color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ===== CONTACT PAGE ===== */
+    .contact-section { max-width: 720px; margin: 0 auto; padding: 60px 24px; }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .contact-card h2 {
+      font-family: 'Crimson Pro', serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .contact-card p { color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .contact-item-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--green-dark);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .contact-item-text strong { display: block; font-size: 13px; color: var(--text-light); font-weight: 500; }
+    .contact-item-text span { font-size: 14.5px; color: var(--text-main); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    footer strong { color: white; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green-dark); padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); gap: 4px; }
+      nav.open { display: flex; }
+      nav a { font-size: 14px; padding: 10px 14px; }
+      .hamburger { display: flex; }
+      .researcher-body { grid-template-columns: 1fr; }
+      .researcher-section { border-right: none; border-bottom: 1px solid var(--border); }
+      .researcher-section:last-child { border-bottom: none; }
+      .researcher-header { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="site-logo" href="#" onclick="showPage('inicio')">
+      <div class="logo-icon">FZ</div>
+      <div class="logo-text">
+        <strong>FZyE – UACH</strong>
+        <span>Perfiles de Investigadores</span>
+      </div>
+    </a>
+    <button class="hamburger" onclick="toggleNav()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav">
+      <a href="#" onclick="showPage('inicio')" data-page="inicio">Inicio</a>
+      <a href="#" onclick="showPage('estadistica')" data-page="estadistica">Estadística Aplicada</a>
+      <a href="#" onclick="showPage('gestion')" data-page="gestion">Gestión Ambiental</a>
+      <a href="#" onclick="showPage('nutricion')" data-page="nutricion">Nutrición Animal</a>
+      <a href="#" onclick="showPage('politica')" data-page="politica">Política y Sostenibilidad</a>
+      <a href="#" onclick="showPage('recursos')" data-page="recursos">Recursos Naturales</a>
+      <a href="#" onclick="showPage('reproduccion')" data-page="reproduccion">Reproducción y Genética</a>
+      <a href="#" onclick="showPage('tecnologia')" data-page="tecnologia">Tecnología Animal</a>
+      <a href="#" onclick="showPage('territoriales')" data-page="territoriales">Tecnologías Territoriales</a>
+      <a href="#" onclick="showPage('contacto')" data-page="contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== INICIO ==================== -->
+<div id="page-inicio" class="page active">
+  <div class="hero">
+    <div class="hero-badge">Secretaría de Investigación y Posgrado · Coordinación de Publicaciones</div>
+    <h1>Perfiles de Profesores Investigadores</h1>
+    <p>Bienvenidos al directorio digital del cuerpo docente que integra los programas de posgrado de la Facultad de Zootecnia y Ecología de la UACH. Aquí encontrarás sus líneas de investigación, proyectos vigentes y vínculos académicos.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">8</span><div class="lbl">Líneas temáticas</div></div>
+      <div class="hero-stat"><span class="num">20+</span><div class="lbl">Investigadores</div></div>
+      <div class="hero-stat"><span class="num">SNII</span><div class="lbl">Reconocidos</div></div>
+    </div>
+  </div>
+
+  <div class="areas-section">
+    <div class="section-header">
+      <h2>Líneas de Investigación</h2>
+      <div class="divider"></div>
+      <p>Selecciona una línea temática para conocer a los investigadores que la integran.</p>
+    </div>
+    <div class="areas-grid">
+      <a class="area-card" href="#" onclick="showPage('estadistica')">
+        <div class="area-icon">📊</div>
+        <h3>Estadística Aplicada</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('gestion')">
+        <div class="area-icon">🌿</div>
+        <h3>Gestión y Legislación Ambiental</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('nutricion')">
+        <div class="area-icon">🐄</div>
+        <h3>Nutrición Animal</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('politica')">
+        <div class="area-icon">🌱</div>
+        <h3>Política y Educación para la Sostenibilidad</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('recursos')">
+        <div class="area-icon">🏔️</div>
+        <h3>Recursos Naturales</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('reproduccion')">
+        <div class="area-icon">🧬</div>
+        <h3>Reproducción y Genética Animal</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('tecnologia')">
+        <div class="area-icon">🥩</div>
+        <h3>Tecnología de Productos de Origen Animal</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+      <a class="area-card" href="#" onclick="showPage('territoriales')">
+        <div class="area-icon">🗺️</div>
+        <h3>Tecnologías para la Solución de Problemas Territoriales</h3>
+        <div class="count">2 investigadores</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ESTADÍSTICA APLICADA ==================== -->
+<div id="page-estadistica" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Estadística Aplicada</div>
+      <h1>📊 Estadística Aplicada</h1>
+      <p class="area-desc">Modelos cuantitativos, bioestadística y bioinformática aplicadas al sector agropecuario.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Dr. Aguilar Palma -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">GA</div>
+          <div class="researcher-info">
+            <h2>Dr. Guadalupe Nelson Aguilar Palma</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Modelos cuantitativos aplicados a la sustentabilidad del sector productivo.</li>
+              <li>Bioestadística y bioinformática aplicadas a procesos agropecuarios.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <ul>
+              <li>Proyectos de bioestadística orientados a sustentabilidad agropecuaria.</li>
+              <li>Expansión de modelos predictivos aplicados a bioinformática y análisis de datos complejos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dr. Santellano Estrada -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">ES</div>
+          <div class="researcher-info">
+            <h2>Dr. Eduardo Santellano Estrada</h2>
+            <div class="snii-badge nivel-i">Nivel SNII: I</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-0884-0971" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Eduardo-Santellano-Estrada" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=SAeczEUAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GESTIÓN AMBIENTAL ==================== -->
+<div id="page-gestion" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Gestión y Legislación Ambiental</div>
+      <h1>🌿 Gestión y Legislación Ambiental</h1>
+      <p class="area-desc">Gestión ambiental, normatividad, evaluación de impacto y sostenibilidad.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- MAP Diana González -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">DG</div>
+          <div class="researcher-info">
+            <h2>MAP. Diana González López</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0001-8761-6294" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Diana-Lopez-62?ev=hdr_xprf" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=hq7L0MQAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Gestión, Normatividad e Innovación Ambiental Sostenible.</li>
+              <li>Impacto Ambiental y Sostenibilidad.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Propuestas Vigentes</h3>
+            <ul>
+              <li>Evaluación de Impacto Ambiental aplicada a las actividades antropogénicas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ph.D. Gabriel López Porras -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">GL</div>
+          <div class="researcher-info">
+            <h2>Ph.D. Gabriel Isaac López Porras</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-2023-1239" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Gabriel-Lopez-Porras?ev=hdr_xprf" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=PGnCK0IAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NUTRICIÓN ANIMAL ==================== -->
+<div id="page-nutricion" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Nutrición Animal</div>
+      <h1>🐄 Nutrición Animal</h1>
+      <p class="area-desc">Alimentación, aditivos y caracterización bromatológica para la producción animal.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Dra. Yamicela Castillo -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">YC</div>
+          <div class="researcher-info">
+            <h2>Dra. Yamicela Castillo Castillo</h2>
+            <div class="snii-badge nivel-i">Nivel SNII: I</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0002-1902-8869" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=EgCjdkoAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Obtención y caracterización bromatológica, microbiológica y fisiológica de alimentos para la nutrición de rumiantes.</li>
+              <li>Uso de aditivos alimenticios para mejorar la digestión y consumo de alimentos fibrosos, productividad y salud de rumiantes.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <ul>
+              <li><strong>En curso:</strong> Uso de aditivos alimenticios para mejorar la digestión y consumo de alimentos fibrosos (recursos propios).</li>
+              <li><strong>Propuesta:</strong> Uso de aditivos alimenticios para mejorar la digestión y consumo de alimentos fibrosos en rumiantes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dr. Daniel Díaz Plascencia -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">DD</div>
+          <div class="researcher-info">
+            <h2>Dr. Daniel Díaz Plascencia</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0002-8309-8597" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/scientific-contributions/D-Diaz-Plascencia-54278210" target="_blank" class="social-link rg">RG ResearchGate</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POLÍTICA Y SOSTENIBILIDAD ==================== -->
+<div id="page-politica" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Política y Educación para la Sostenibilidad</div>
+      <h1>🌱 Política y Educación para la Sostenibilidad</h1>
+      <p class="area-desc">Economía, desarrollo rural, política pública y educación ambiental.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Dr. Mario Esparza -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">ME</div>
+          <div class="researcher-info">
+            <h2>Dr. Mario Édgar Esparza Vela</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0002-7385-853X" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Economía.</li>
+              <li>Desarrollo rural.</li>
+              <li>Política pública.</li>
+              <li>Educación ambiental.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <ul>
+              <li><strong>En curso:</strong> Programa de ordenamiento ecológico del estado de Chihuahua (SEDUE).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dr. Lauro Espino -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">LE</div>
+          <div class="researcher-info">
+            <h2>Dr. Lauro Manuel Espino Enríquez</h2>
+            <div class="snii-badge candidato">Nivel SNII: Candidato</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-4122-5049" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Lauro-Espino-Enriquez" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?hl=en&user=stDLjMAAAAAJ" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RECURSOS NATURALES ==================== -->
+<div id="page-recursos" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Recursos Naturales</div>
+      <h1>🏔️ Recursos Naturales</h1>
+      <p class="area-desc">Pastizales, recursos forrajeros, servicios ecosistémicos y ganadería criollo-extensiva.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Dr. Alan Álvarez -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">AÁ</div>
+          <div class="researcher-info">
+            <h2>Dr. Alan Álvarez Holguín</h2>
+            <div class="snii-badge nivel-i">Nivel SNII: I</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0001-5719-3032" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Alan-Alvarez-Holguin" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com.mx/citations?user=zMZPPccAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Recursos genéticos forrajeros.</li>
+              <li>Servicios ecosistémicos del pastizal y pastoreo con ganado criollo.</li>
+            </ul>
+            <br>
+            <h3>Proyectos en Curso</h3>
+            <ul>
+              <li>Impacto del pastoreo a largo plazo en pastizales del Rancho Experimental Teseachi, Chihuahua, con razas bovinas criollo y europeas.</li>
+              <li>Composición de la dieta de aves migratorias en pastizales invadidos por pasto africano (PRONATURA NORESTE).</li>
+              <li>Estimación de carbono orgánico en suelo de tierras de pastoreo mediante información satelital.</li>
+              <li>Evaluación de ecotipos de pasto navajita con potencial de registro varietal.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Propuestas Vigentes</h3>
+            <ul>
+              <li>Impacto del pastoreo de ganado bovino criollo y europeo sobre el carbono orgánico en suelo.</li>
+              <li>Relación entre diversidad de plantas y carbono orgánico en suelo de pastizales.</li>
+              <li>Banco de semillas de pastizales en relación con el estado de la vegetación.</li>
+              <li>Producción de carne orgánica con bovinos criollos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dra. Aurora Araiza -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">AA</div>
+          <div class="researcher-info">
+            <h2>Dra. Aurora Roxana Araiza Campos</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0002-5576-5161" target="_blank" class="social-link orcid">🆔 ORCID</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REPRODUCCIÓN Y GENÉTICA ==================== -->
+<div id="page-reproduccion" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Reproducción y Genética Animal</div>
+      <h1>🧬 Reproducción y Genética Animal</h1>
+      <p class="area-desc">Inmunología reproductiva, genética molecular y salud animal en producción zootécnica.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Beatriz Castro -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">BC</div>
+          <div class="researcher-info">
+            <h2>Dra. Beatriz Elena Castro Valenzuela</h2>
+            <div class="snii-badge nivel-i">Nivel SNII: I</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-1703-9537" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Beatriz-Castro-Valenzuela?ev=hdr_xprf" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=jeRrIxMAAAAJ&hl=es&oi=ao" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Inmunología reproductiva.</li>
+              <li>Genética molecular aplicada a la mejora de características productivas en animales de granja.</li>
+              <li>Salud y enfermedades infecciosas en animales con fin zootécnico, con especial atención a patógenos microbianos.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Propuestas Vigentes</h3>
+            <ul>
+              <li>Enfermedades infecciosas que repercuten sobre la eficiencia reproductiva en bovinos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dr. Joel Domínguez -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">JD</div>
+          <div class="researcher-info">
+            <h2>Dr. Joel Domínguez Viveros</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0002-4011-6142" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Joel-Viveros" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com.mx/citations?user=7VULvj0AAAAAJ" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TECNOLOGÍA ANIMAL ==================== -->
+<div id="page-tecnologia" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Tecnología de Productos de Origen Animal</div>
+      <h1>🥩 Tecnología de Productos de Origen Animal</h1>
+      <p class="area-desc">Ciencia y tecnología de alimentos cárnicos, ganadería autóctona y razas criollas.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Ph.D. Alma Alarcón -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">AА</div>
+          <div class="researcher-info">
+            <h2>Ph.D. Alma Delia Alarcón Rojo</h2>
+            <div class="snii-badge nivel-iii">Nivel SNII: III</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-3381-9373" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Alma-Alarcon-Rojo" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=SVScn2QAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Ciencia y Tecnología de los alimentos cárnicos.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <ul>
+              <li><strong>En curso:</strong> Estudio del ganado bovino autóctono de Chihuahua.</li>
+              <li><strong>Propuesta:</strong> Caracterización de la carne de ganado criollo Rarámuri.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ph.D. América Chávez -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">AC</div>
+          <div class="researcher-info">
+            <h2>Ph.D. América Chávez Martínez</h2>
+            <div class="snii-badge nivel-ii">Nivel SNII: II</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0009-0009-8125-3686" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?hl=es&user=6hZLN7oAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TECNOLOGÍAS TERRITORIALES ==================== -->
+<div id="page-territoriales" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Tecnologías para la Solución de Problemas Territoriales</div>
+      <h1>🗺️ Tecnologías para la Solución de Problemas Territoriales</h1>
+      <p class="area-desc">Gestión ambiental sostenible, residuos pecuarios y tecnologías aplicadas al territorio.</p>
+    </div>
+  </div>
+  <div class="researchers-container">
+    <div class="researchers-grid">
+
+      <!-- Dra. Yadira Aviña -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">YA</div>
+          <div class="researcher-info">
+            <h2>Dra. Yadira Edith Aviña Domínguez</h2>
+            <div class="snii-badge">Nivel SNII: No especificado</div>
+            <div class="social-links">
+              <a href="https://orcid.org" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com.mx" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <ul>
+              <li>Gestión, Normatividad e Innovación Ambiental Sostenible.</li>
+            </ul>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <ul>
+              <li><strong>En curso:</strong> Utilización de residuos pecuarios de las Unidades de Producción Animal de la FZyE (UACH).</li>
+              <li><strong>Propuesta:</strong> Utilización de residuos pecuarios de las Unidades de Producción Animal de la FZyE.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dra. Leonor Cortés -->
+      <div class="researcher-card">
+        <div class="researcher-header">
+          <div class="researcher-avatar">LC</div>
+          <div class="researcher-info">
+            <h2>Dra. Leonor Cortés Palacios</h2>
+            <div class="snii-badge candidato">Nivel SNII: Candidata</div>
+            <div class="social-links">
+              <a href="https://orcid.org/0000-0003-1339-1680" target="_blank" class="social-link orcid">🆔 ORCID</a>
+              <a href="https://www.researchgate.net/profile/Leonor-Cortes" target="_blank" class="social-link rg">RG ResearchGate</a>
+              <a href="https://scholar.google.com/citations?user=BW9tFEMAAAAJ&hl=es" target="_blank" class="social-link scholar">🎓 Scholar</a>
+            </div>
+          </div>
+        </div>
+        <div class="researcher-body">
+          <div class="researcher-section">
+            <h3>Líneas de Investigación</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+          <div class="researcher-section">
+            <h3>Proyectos y Propuestas</h3>
+            <p class="empty-note">Información pendiente de actualización.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONTACTO ==================== -->
+<div id="page-contacto" class="page">
+  <div class="area-hero">
+    <div class="area-hero-inner">
+      <div class="breadcrumb"><a onclick="showPage('inicio')">Inicio</a><span class="sep">›</span> Contacto</div>
+      <h1>📬 Contacto</h1>
+    </div>
+  </div>
+  <div class="contact-section">
+    <div class="contact-card">
+      <h2>Secretaría de Investigación y Posgrado</h2>
+      <p>Para más información sobre los investigadores, líneas de investigación o colaboraciones, comunícate con la Facultad de Zootecnia y Ecología de la Universidad Autónoma de Chihuahua.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">🏛️</div>
+          <div class="contact-item-text">
+            <strong>Institución</strong>
+            <span>Facultad de Zootecnia y Ecología – UACH</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Ubicación</strong>
+            <span>Chihuahua, Chihuahua, México</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <strong>Sitio web institucional</strong>
+            <span><a href="https://www.uach.mx" target="_blank" style="color:var(--green-mid)">www.uach.mx</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Facultad de Zootecnia y Ecología – UACH</strong><br>
+  Secretaría de Investigación y Posgrado · Coordinación de Publicaciones
+</footer>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    const page = document.getElementById('page-' + pageId);
+    if (page) {
+      page.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const navLink = document.querySelector('nav a[data-page="' + pageId + '"]');
+    if (navLink) navLink.classList.add('active');
+    // close mobile nav
+    document.getElementById('main-nav').classList.remove('open');
+    return false;
+  }
+
+  function toggleNav() {
+    document.getElementById('main-nav').classList.toggle('open');
+  }
+
+  // prevent default on all nav links
+  document.querySelectorAll('nav a, .area-card, .site-logo, .breadcrumb a').forEach(el => {
+    el.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
